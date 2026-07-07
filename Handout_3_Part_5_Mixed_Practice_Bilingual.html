@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handout 3 Bilingual — Part 5 Mixed Practice</title>
+<style>
+:root{
+  --navy:#1E2761;--navy2:#2A3B7E;--gold:#B8860B;--gold-light:#D4A017;
+  --ice:#CADCFC;--bg:#F4F6FC;--card:#FFFFFF;--text:#222;
+  --green:#1E7A34;--red:#B3261E;--muted:#667085;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Calibri,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:28px 5vw}
+header h1{margin:0 0 6px;font-size:1.75rem}
+header p{margin:0;color:var(--ice);font-style:italic}
+main{max-width:980px;margin:0 auto;padding:24px 4vw 155px}
+section{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:22px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+h2{color:var(--navy);margin-top:0;border-bottom:3px solid var(--navy);padding-bottom:7px;font-size:1.2rem}
+.instructions li{margin-bottom:8px}
+.progress{background:#eef1fb;border-radius:10px;overflow:hidden;height:12px;margin-top:12px}
+.progress-bar{height:100%;width:0;background:var(--navy2);transition:.2s}
+.progress-text{font-size:.9rem;color:var(--muted);margin-top:6px}
+.qbox{border:1px solid #e2e6f5;border-radius:9px;padding:14px 16px;margin-bottom:14px;background:#fcfdff}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.badge{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.qtext{font-weight:700;line-height:1.45}
+.qvi{color:#667085;font-style:italic;font-size:.9rem;margin-top:3px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;padding:9px 12px;margin-top:7px;border:1px solid #ccd4ee;border-radius:7px;background:#fafbff;cursor:pointer;font-size:.95rem}
+.opt:hover{background:#eef1fb}
+.opt.selected{border-color:var(--navy2);background:#e3e8fb;font-weight:650}
+.opt.correct{background:#e5f5e8;border-color:var(--green);color:var(--green);font-weight:700}
+.opt.incorrect{background:#fbe9e7;border-color:var(--red);color:var(--red);font-weight:700}
+.optvi{color:#777;font-style:italic;font-size:.85rem}
+.explain{display:none;margin-top:9px;padding:9px 12px;background:#fff8e6;border-left:4px solid var(--gold-light);border-radius:5px;font-size:.91rem;line-height:1.45}
+.explain.show{display:block}
+.controls{text-align:center;background:var(--card);position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px;border-top:1px solid #dfe4f1;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.password-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center}
+.password-row input{min-width:220px;padding:11px 14px;border:1px solid #ccd4ee;border-radius:8px;font-size:1rem}
+button.action{border:none;border-radius:28px;padding:11px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+.check-btn{background:var(--gold-light);color:var(--navy)}
+.reset-btn{background:#e9edf8;color:var(--navy)}
+#message{min-height:22px;margin-top:6px;font-weight:650}
+#score{display:none;margin-top:6px;font-size:1.15rem;font-weight:800;color:var(--navy)}
+.summary{display:none;margin:8px auto 0;max-width:760px;background:#f7f8fd;border-radius:8px;padding:8px 12px}
+.summary div{display:inline-block;margin:4px 9px}
+.note{font-size:.9rem;color:var(--muted)}
+@media(max-width:700px){main{padding-bottom:220px}}
+@media print{
+  .controls,.explain{display:none!important}
+  body{background:#fff}
+  main{padding-bottom:0}
+  section{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>📝 HANDOUT 3 — PART 5 MIXED PRACTICE</h1>
+  <p>Phiên bản song ngữ Anh–Việt · 40 câu TOEIC Incomplete Sentences</p>
+</header>
+
+<main>
+  <section class="instructions">
+    <h2>Hướng dẫn / Instructions</h2>
+    <ul>
+      <li>Chọn đáp án đúng nhất để hoàn thành mỗi câu.</li>
+      <li>Choose the best answer to complete each sentence.</li>
+      <li>Bài gồm 20 câu ngữ pháp và 20 câu từ vựng/collocations.</li>
+      <li>Nhập mật khẩu sau khi hoàn thành để xem điểm, đáp án đúng và giải thích song ngữ.</li>
+    </ul>
+    <p class="note">Thời gian gợi ý: 16–18 phút.</p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text" id="progressText">0/40 câu đã trả lời · 0 of 40 answered</div>
+  </section>
+
+  <div id="exercise"></div>
+</main>
+
+<div class="controls">
+  <div class="password-row">
+    <input id="passwordInput" type="password" inputmode="numeric"
+           placeholder="Nhập mật khẩu" aria-label="Mật khẩu"
+           onkeydown="if(event.key==='Enter') checkAnswers()">
+    <button class="action check-btn" type="button" onclick="checkAnswers()">🔒 Kiểm tra đáp án</button>
+    <button class="action reset-btn" type="button" onclick="resetQuiz()">↺ Làm lại</button>
+  </div>
+  <div id="message" aria-live="polite"></div>
+  <div id="score"></div>
+  <div id="summary" class="summary"></div>
+</div>
+
+<script>
+const sets = [{"title": "Set 1 — Word Forms & Sentence Structure / Từ loại và cấu trúc câu", "questions": [{"q": "The new software allows employees to complete routine tasks more ______.", "qvi": "Phần mềm mới cho phép nhân viên hoàn thành các công việc thường lệ ______ hơn.", "opts": [{"en": "efficiency", "vi": "hiệu suất"}, {"en": "efficient", "vi": "hiệu quả"}, {"en": "efficiently", "vi": "một cách hiệu quả"}, {"en": "efficiencies", "vi": "các mức hiệu suất"}]}, {"q": "The company’s rapid ______ has created several new job opportunities.", "qvi": "Sự ______ nhanh chóng của công ty đã tạo ra nhiều cơ hội việc làm mới.", "opts": [{"en": "expand", "vi": "mở rộng"}, {"en": "expansion", "vi": "sự mở rộng"}, {"en": "expansive", "vi": "rộng lớn"}, {"en": "expanding", "vi": "đang mở rộng"}]}, {"q": "All customer complaints should be handled in a ______ manner.", "qvi": "Tất cả khiếu nại của khách hàng nên được xử lý theo cách ______.", "opts": [{"en": "profession", "vi": "nghề nghiệp"}, {"en": "professional", "vi": "chuyên nghiệp"}, {"en": "professionally", "vi": "một cách chuyên nghiệp"}, {"en": "professionalism", "vi": "tính chuyên nghiệp"}]}, {"q": "The sales director expressed ______ with the team’s quarterly performance.", "qvi": "Giám đốc bán hàng bày tỏ sự ______ với kết quả làm việc theo quý của nhóm.", "opts": [{"en": "satisfy", "vi": "làm hài lòng"}, {"en": "satisfied", "vi": "hài lòng"}, {"en": "satisfaction", "vi": "sự hài lòng"}, {"en": "satisfactorily", "vi": "một cách thỏa đáng"}]}, {"q": "The new safety procedures will be implemented ______ throughout the factory.", "qvi": "Các quy trình an toàn mới sẽ được triển khai ______ trong toàn bộ nhà máy.", "opts": [{"en": "gradual", "vi": "dần dần"}, {"en": "gradually", "vi": "một cách dần dần"}, {"en": "graduate", "vi": "tốt nghiệp"}, {"en": "graduation", "vi": "sự tốt nghiệp"}]}, {"q": "Applicants must provide two letters of ______ from previous employers.", "qvi": "Ứng viên phải cung cấp hai thư ______ từ các nhà tuyển dụng trước đây.", "opts": [{"en": "recommend", "vi": "giới thiệu"}, {"en": "recommended", "vi": "được giới thiệu"}, {"en": "recommendation", "vi": "sự giới thiệu"}, {"en": "recommending", "vi": "đang giới thiệu"}]}, {"q": "The manager gave a very ______ explanation of the revised policy.", "qvi": "Người quản lý đưa ra một lời giải thích rất ______ về chính sách đã sửa đổi.", "opts": [{"en": "clarity", "vi": "sự rõ ràng"}, {"en": "clearly", "vi": "một cách rõ ràng"}, {"en": "clear", "vi": "rõ ràng"}, {"en": "clarify", "vi": "làm rõ"}]}, {"q": "The maintenance team responded ______ to the emergency call.", "qvi": "Đội bảo trì đã phản hồi ______ đối với cuộc gọi khẩn cấp.", "opts": [{"en": "immediate", "vi": "ngay lập tức"}, {"en": "immediately", "vi": "một cách ngay lập tức"}, {"en": "immediacy", "vi": "tính cấp bách"}, {"en": "more immediate", "vi": "ngay lập tức hơn"}]}, {"q": "The company is seeking a highly ______ candidate for the position.", "qvi": "Công ty đang tìm kiếm một ứng viên có trình độ ______ cho vị trí này.", "opts": [{"en": "qualify", "vi": "đủ điều kiện"}, {"en": "qualified", "vi": "có trình độ"}, {"en": "qualification", "vi": "trình độ"}, {"en": "qualifying", "vi": "đang đủ điều kiện"}]}, {"q": "The report contains several useful ______ for reducing operating costs.", "qvi": "Báo cáo chứa một số ______ hữu ích để giảm chi phí vận hành.", "opts": [{"en": "suggest", "vi": "đề xuất"}, {"en": "suggestive", "vi": "mang tính gợi ý"}, {"en": "suggestions", "vi": "các đề xuất"}, {"en": "suggesting", "vi": "đang đề xuất"}]}]}, {"title": "Set 2 — Verb Forms, Tenses & Agreement / Dạng động từ, thì và sự hòa hợp", "questions": [{"q": "The accounting department ______ the final budget by Friday.", "qvi": "Phòng kế toán ______ ngân sách cuối cùng trước thứ Sáu.", "opts": [{"en": "will submit", "vi": "sẽ nộp"}, {"en": "submitted", "vi": "đã nộp"}, {"en": "submitting", "vi": "đang nộp"}, {"en": "has submit", "vi": "đã nộp"}]}, {"q": "Ms. Le ______ at the company for more than eight years.", "qvi": "Bà Lê ______ tại công ty hơn tám năm.", "opts": [{"en": "works", "vi": "làm việc"}, {"en": "worked", "vi": "đã làm việc"}, {"en": "has worked", "vi": "đã làm việc"}, {"en": "is worked", "vi": "được làm việc"}]}, {"q": "The office equipment ______ inspected every six months.", "qvi": "Thiết bị văn phòng ______ được kiểm tra sáu tháng một lần.", "opts": [{"en": "is", "vi": "được"}, {"en": "are", "vi": "được"}, {"en": "have", "vi": "có"}, {"en": "were being", "vi": "đã đang được"}]}, {"q": "Employees who have not ______ the online course must do so this week.", "qvi": "Nhân viên chưa ______ khóa học trực tuyến phải hoàn thành trong tuần này.", "opts": [{"en": "complete", "vi": "hoàn thành"}, {"en": "completed", "vi": "đã hoàn thành"}, {"en": "completing", "vi": "đang hoàn thành"}, {"en": "completion", "vi": "sự hoàn thành"}]}, {"q": "The regional managers ______ a video conference when the system failed.", "qvi": "Các quản lý khu vực ______ một cuộc họp trực tuyến khi hệ thống gặp sự cố.", "opts": [{"en": "hold", "vi": "tổ chức"}, {"en": "held", "vi": "đã tổ chức"}, {"en": "were holding", "vi": "đang tổ chức"}, {"en": "have held", "vi": "đã tổ chức"}]}, {"q": "The shipment ______ before the customer called to change the address.", "qvi": "Lô hàng ______ trước khi khách hàng gọi để đổi địa chỉ.", "opts": [{"en": "left", "vi": "đã rời đi"}, {"en": "has left", "vi": "đã rời đi"}, {"en": "had left", "vi": "đã rời đi trước đó"}, {"en": "will leave", "vi": "sẽ rời đi"}]}, {"q": "Each of the applicants ______ required to complete a skills test.", "qvi": "Mỗi ứng viên ______ được yêu cầu hoàn thành một bài kiểm tra kỹ năng.", "opts": [{"en": "are", "vi": "được"}, {"en": "is", "vi": "được"}, {"en": "have", "vi": "có"}, {"en": "were", "vi": "đã được"}]}, {"q": "The company plans ______ its customer service center next year.", "qvi": "Công ty dự định ______ trung tâm dịch vụ khách hàng vào năm tới.", "opts": [{"en": "expand", "vi": "mở rộng"}, {"en": "expanding", "vi": "đang mở rộng"}, {"en": "to expand", "vi": "mở rộng"}, {"en": "expanded", "vi": "đã mở rộng"}]}, {"q": "Visitors are not permitted ______ photographs in the production area.", "qvi": "Khách tham quan không được phép ______ ảnh trong khu vực sản xuất.", "opts": [{"en": "take", "vi": "chụp"}, {"en": "taking", "vi": "đang chụp"}, {"en": "to take", "vi": "chụp"}, {"en": "took", "vi": "đã chụp"}]}, {"q": "The new branch ______ officially opened by the company president next month.", "qvi": "Chi nhánh mới ______ được chủ tịch công ty chính thức khai trương vào tháng tới.", "opts": [{"en": "is", "vi": "được"}, {"en": "was", "vi": "đã được"}, {"en": "will be", "vi": "sẽ được"}, {"en": "has been", "vi": "đã được"}]}]}, {"title": "Set 3 — Prepositions, Conjunctions & Pronouns / Giới từ, liên từ và đại từ", "questions": [{"q": "Please send the completed form ______ noon tomorrow.", "qvi": "Vui lòng gửi biểu mẫu đã hoàn thành ______ trưa mai.", "opts": [{"en": "by", "vi": "trước hoặc không muộn hơn"}, {"en": "since", "vi": "kể từ"}, {"en": "during", "vi": "trong suốt"}, {"en": "among", "vi": "giữa nhiều người/vật"}]}, {"q": "The workshop will take place ______ the main conference room.", "qvi": "Hội thảo sẽ diễn ra ______ phòng hội nghị chính.", "opts": [{"en": "at", "vi": "tại"}, {"en": "on", "vi": "trên"}, {"en": "in", "vi": "trong"}, {"en": "for", "vi": "trong khoảng"}]}, {"q": "The store has been closed ______ last Monday.", "qvi": "Cửa hàng đã đóng cửa ______ thứ Hai tuần trước.", "opts": [{"en": "for", "vi": "trong"}, {"en": "since", "vi": "kể từ"}, {"en": "until", "vi": "cho đến"}, {"en": "during", "vi": "trong suốt"}]}, {"q": "______ the transportation delay, the speakers arrived on time.", "qvi": "______ sự chậm trễ về vận chuyển, các diễn giả vẫn đến đúng giờ.", "opts": [{"en": "Although", "vi": "mặc dù"}, {"en": "Despite", "vi": "bất chấp"}, {"en": "Because", "vi": "bởi vì"}, {"en": "Unless", "vi": "trừ khi"}]}, {"q": "The event was postponed ______ the weather forecast predicted heavy rain.", "qvi": "Sự kiện bị hoãn ______ dự báo thời tiết cho biết sẽ có mưa lớn.", "opts": [{"en": "because", "vi": "bởi vì"}, {"en": "because of", "vi": "bởi vì"}, {"en": "despite", "vi": "bất chấp"}, {"en": "therefore", "vi": "vì vậy"}]}, {"q": "The printer is out of paper; ______, several documents cannot be printed.", "qvi": "Máy in hết giấy; ______, một số tài liệu không thể được in.", "opts": [{"en": "however", "vi": "tuy nhiên"}, {"en": "therefore", "vi": "vì vậy"}, {"en": "meanwhile", "vi": "trong khi đó"}, {"en": "otherwise", "vi": "nếu không"}]}, {"q": "All employees must bring ______ identification cards to the training session.", "qvi": "Tất cả nhân viên phải mang thẻ nhận diện của ______ đến buổi đào tạo.", "opts": [{"en": "they", "vi": "họ"}, {"en": "them", "vi": "họ"}, {"en": "their", "vi": "của họ"}, {"en": "theirs", "vi": "của họ"}]}, {"q": "The consultant with ______ we met has extensive experience in logistics.", "qvi": "Chuyên gia tư vấn mà chúng tôi đã gặp có nhiều kinh nghiệm về logistics.", "opts": [{"en": "who", "vi": "người mà"}, {"en": "whom", "vi": "người mà"}, {"en": "which", "vi": "vật mà"}, {"en": "whose", "vi": "của người mà"}]}, {"q": "The company will not begin construction ______ the permits are approved.", "qvi": "Công ty sẽ không bắt đầu xây dựng ______ các giấy phép được phê duyệt.", "opts": [{"en": "until", "vi": "cho đến khi"}, {"en": "because of", "vi": "bởi vì"}, {"en": "despite", "vi": "bất chấp"}, {"en": "during", "vi": "trong suốt"}]}, {"q": "The office manager ordered more chairs ______ the training room could accommodate additional participants.", "qvi": "Quản lý văn phòng đặt thêm ghế ______ phòng đào tạo có thể tiếp nhận thêm người tham dự.", "opts": [{"en": "so that", "vi": "để"}, {"en": "although", "vi": "mặc dù"}, {"en": "unless", "vi": "trừ khi"}, {"en": "in spite of", "vi": "bất chấp"}]}]}, {"title": "Set 4 — Vocabulary & Collocations / Từ vựng và cụm từ", "questions": [{"q": "Employees must ______ their travel receipts within ten business days.", "qvi": "Nhân viên phải ______ biên lai đi lại trong vòng mười ngày làm việc.", "opts": [{"en": "submit", "vi": "nộp"}, {"en": "borrow", "vi": "mượn"}, {"en": "divide", "vi": "chia"}, {"en": "remove", "vi": "loại bỏ"}]}, {"q": "The hotel provides a ______ shuttle service to and from the airport.", "qvi": "Khách sạn cung cấp dịch vụ xe đưa đón ______ đến và đi từ sân bay.", "opts": [{"en": "complimentary", "vi": "miễn phí"}, {"en": "mandatory", "vi": "bắt buộc"}, {"en": "temporary", "vi": "tạm thời"}, {"en": "ordinary", "vi": "thông thường"}]}, {"q": "The company will ______ staff members for approved transportation expenses.", "qvi": "Công ty sẽ ______ cho nhân viên các chi phí đi lại đã được phê duyệt.", "opts": [{"en": "reimburse", "vi": "hoàn trả"}, {"en": "reserve", "vi": "đặt trước"}, {"en": "replace", "vi": "thay thế"}, {"en": "relocate", "vi": "di dời"}]}, {"q": "The manager decided to ______ the meeting until all department heads were available.", "qvi": "Người quản lý quyết định ______ cuộc họp cho đến khi tất cả trưởng phòng đều có mặt.", "opts": [{"en": "attend", "vi": "tham dự"}, {"en": "postpone", "vi": "hoãn"}, {"en": "achieve", "vi": "đạt được"}, {"en": "establish", "vi": "thành lập"}]}, {"q": "The third-floor offices will undergo a major ______ next month.", "qvi": "Các văn phòng tầng ba sẽ trải qua một đợt ______ lớn vào tháng tới.", "opts": [{"en": "reservation", "vi": "sự đặt chỗ"}, {"en": "renovation", "vi": "sự cải tạo"}, {"en": "application", "vi": "đơn đăng ký"}, {"en": "transportation", "vi": "việc vận chuyển"}]}, {"q": "The product is currently out of ______, but new units will arrive next week.", "qvi": "Sản phẩm hiện đang hết ______, nhưng hàng mới sẽ về vào tuần tới.", "opts": [{"en": "order", "vi": "đơn hàng"}, {"en": "service", "vi": "dịch vụ"}, {"en": "stock", "vi": "hàng tồn kho"}, {"en": "control", "vi": "sự kiểm soát"}]}, {"q": "Please contact the ______ if the office printer needs additional toner.", "qvi": "Vui lòng liên hệ với ______ nếu máy in văn phòng cần thêm mực.", "opts": [{"en": "vendor", "vi": "nhà cung cấp"}, {"en": "applicant", "vi": "ứng viên"}, {"en": "passenger", "vi": "hành khách"}, {"en": "audience", "vi": "khán giả"}]}, {"q": "The bank plans to open a new ______ in the northern district.", "qvi": "Ngân hàng dự định mở một ______ mới ở khu vực phía bắc.", "opts": [{"en": "branch", "vi": "chi nhánh"}, {"en": "agenda", "vi": "chương trình nghị sự"}, {"en": "contract", "vi": "hợp đồng"}, {"en": "forecast", "vi": "dự báo"}]}, {"q": "Customers may request a full ______ within 30 days of purchase.", "qvi": "Khách hàng có thể yêu cầu ______ đầy đủ trong vòng 30 ngày kể từ ngày mua.", "opts": [{"en": "salary", "vi": "lương"}, {"en": "forecast", "vi": "dự báo"}, {"en": "refund", "vi": "khoản hoàn tiền"}, {"en": "shortage", "vi": "sự thiếu hụt"}]}, {"q": "According to the weather ______, the outdoor event may be delayed.", "qvi": "Theo ______ thời tiết, sự kiện ngoài trời có thể bị hoãn.", "opts": [{"en": "schedule", "vi": "lịch trình"}, {"en": "forecast", "vi": "dự báo"}, {"en": "receipt", "vi": "biên lai"}, {"en": "shipment", "vi": "lô hàng"}]}]}];
+const encryptedAnswers = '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';
+const ivBase64 = 'TZlpbmubJOcinza7';
+const letters = ['A','B','C','D'];
+const selections = [];
+
+function b64Bytes(value){
+  const binary = atob(value);
+  return Uint8Array.from(binary, ch => ch.charCodeAt(0));
+}
+
+async function decryptAnswers(passcode){
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(passcode));
+  const key = await crypto.subtle.importKey('raw', digest, {name:'AES-GCM'}, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt(
+    {name:'AES-GCM', iv:b64Bytes(ivBase64)},
+    key,
+    b64Bytes(encryptedAnswers)
+  );
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+function render(){
+  const root = document.getElementById('exercise');
+  let globalNo = 0;
+
+  sets.forEach((set, sIdx) => {
+    selections[sIdx] = new Array(set.questions.length).fill(null);
+    const section = document.createElement('section');
+    section.innerHTML = `<h2>${set.title}</h2>`;
+
+    set.questions.forEach((item, qIdx) => {
+      globalNo++;
+      const box = document.createElement('div');
+      box.className = 'qbox';
+      box.innerHTML = `
+        <div class="qhead">
+          <div class="badge">${globalNo}</div>
+          <div>
+            <div class="qtext">${item.q}</div>
+            <div class="qvi">→ ${item.qvi}</div>
+          </div>
+        </div>
+        <div>
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt" id="s${sIdx}q${qIdx}o${oIdx}"
+                    onclick="selectOption(${sIdx},${qIdx},${oIdx})">
+              (${letters[oIdx]}) ${opt.en}
+              <span class="optvi">— ${opt.vi}</span>
+            </button>`).join('')}
+        </div>
+        <div class="explain" id="exp-${sIdx}-${qIdx}"></div>
+      `;
+      section.appendChild(box);
+    });
+
+    root.appendChild(section);
+  });
+}
+
+function updateProgress(){
+  let answered = 0;
+  selections.forEach(set => set.forEach(value => {
+    if(value !== null) answered++;
+  }));
+  document.getElementById('progressBar').style.width = `${answered / 40 * 100}%`;
+  document.getElementById('progressText').textContent = `${answered}/40 câu đã trả lời · ${answered} of 40 answered`;
+}
+
+function selectOption(sIdx,qIdx,oIdx){
+  selections[sIdx][qIdx] = oIdx;
+  for(let i=0;i<4;i++){
+    document.getElementById(`s${sIdx}q${qIdx}o${i}`).classList.remove('selected');
+  }
+  document.getElementById(`s${sIdx}q${qIdx}o${oIdx}`).classList.add('selected');
+  updateProgress();
+}
+
+async function checkAnswers(){
+  const pass = document.getElementById('passwordInput').value.trim();
+  const message = document.getElementById('message');
+
+  if(!pass){
+    message.style.color='var(--red)';
+    message.textContent='Vui lòng nhập mật khẩu.';
+    return;
+  }
+
+  let answerSets;
+  try{
+    answerSets = await decryptAnswers(pass);
+  }catch(error){
+    message.style.color='var(--red)';
+    message.textContent='Mật khẩu không đúng. Vui lòng thử lại.';
+    return;
+  }
+
+  let total = 0;
+  const setScores = [];
+
+  sets.forEach((set,sIdx)=>{
+    let setScore = 0;
+
+    set.questions.forEach((item,qIdx)=>{
+      const answer = answerSets[sIdx][qIdx];
+      const chosen = selections[sIdx][qIdx];
+
+      for(let i=0;i<4;i++){
+        const button = document.getElementById(`s${sIdx}q${qIdx}o${i}`);
+        button.classList.remove('selected','correct','incorrect');
+        if(i === answer.correct) button.classList.add('correct');
+        else if(i === chosen) button.classList.add('incorrect');
+      }
+
+      if(chosen === answer.correct){
+        total++;
+        setScore++;
+      }
+
+      const explanation = document.getElementById(`exp-${sIdx}-${qIdx}`);
+      explanation.className = 'explain show';
+      explanation.innerHTML = `
+        <b>Explanation:</b> ${answer.explain_en}<br>
+        <span class="qvi"><b>Giải thích:</b> ${answer.explain_vi}</span>`;
+    });
+
+    setScores.push(setScore);
+  });
+
+  message.style.color='var(--green)';
+  message.textContent='Đã kiểm tra đáp án.';
+
+  const score = document.getElementById('score');
+  score.style.display='block';
+  score.textContent=`Kết quả / Score: ${total}/40`;
+
+  const summary = document.getElementById('summary');
+  summary.style.display='block';
+  summary.innerHTML=setScores.map((value,index)=>`<div><b>Set ${index+1}:</b> ${value}/10</div>`).join('');
+}
+
+function resetQuiz(){
+  sets.forEach((set,sIdx)=>{
+    selections[sIdx].fill(null);
+    set.questions.forEach((_,qIdx)=>{
+      for(let i=0;i<4;i++){
+        document.getElementById(`s${sIdx}q${qIdx}o${i}`).classList.remove('selected','correct','incorrect');
+      }
+      const explanation = document.getElementById(`exp-${sIdx}-${qIdx}`);
+      explanation.className='explain';
+      explanation.innerHTML='';
+    });
+  });
+
+  document.getElementById('passwordInput').value='';
+  document.getElementById('message').textContent='';
+  document.getElementById('score').style.display='none';
+  document.getElementById('summary').style.display='none';
+  updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
